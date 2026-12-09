@@ -30,7 +30,7 @@ On first launch, macOS may say the app is from an unidentified developer: right-
 
 ## Run from source
 
-Requires Python 3.10+ with Tk.
+Requires Python 3.9+ with Tk.
 
 ```bash
 pip install -r requirements.txt
