@@ -1,0 +1,21 @@
+name: Build apps
+on: [push, workflow_dispatch]
+jobs:
+  mac:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./build_mac_portable.sh
+      - run: cd dist && ditto -c -k --keepParent "Offload Verify.app" OffloadVerify-mac.zip
+      - uses: actions/upload-artifact@v4
+        with: { name: OffloadVerify-mac, path: dist/OffloadVerify-mac.zip }
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - run: pyinstaller --noconfirm OffloadVerify.spec
+      - uses: actions/upload-artifact@v4
+        with: { name: OffloadVerify-windows, path: "dist/Offload Verify.exe" }

@@ -1,0 +1,4 @@
+xxhash>=3.4
+certifi
+customtkinter>=5.2
+pyinstaller>=6.10

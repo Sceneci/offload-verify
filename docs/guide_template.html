@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offload Verify — طريقة التثبيت والاستخدام</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --text:#1b1d23; --muted:#5d6370; --line:#e3e6eb; --green:#1f8a3b; --red:#d12d2d; --amber:#c27c0e; --accent:#1f6fd1; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#121318; --card:#1b1d24; --text:#eceef2; --muted:#a0a6b2; --line:#2b2e38; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.75 "Segoe UI", -apple-system, "Geeza Pro", Tahoma, sans-serif; }
+  .wrap { max-width:860px; margin:0 auto; padding:28px 16px 60px; }
+  header { display:flex; align-items:center; gap:18px; margin-bottom:24px; }
+  header img { width:84px; height:84px; }
+  h1 { margin:0; font-size:30px; direction:ltr; text-align:right; }
+  .by { color:var(--muted); }
+  .by a, a { color:var(--accent); }
+  section { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px 24px; margin:16px 0; }
+  h2 { margin:0 0 8px; font-size:22px; }
+  ol, ul { padding-inline-start:22px; margin:6px 0; }
+  li { margin:6px 0; }
+  code, .en { direction:ltr; unicode-bidi:isolate; font-family:ui-monospace, Consolas, monospace; background:rgba(127,127,127,.14); padding:1px 6px; border-radius:5px; font-size:.92em; }
+  .note { border-inline-start:4px solid var(--amber); padding:8px 14px; background:rgba(194,124,14,.08); border-radius:8px; margin:10px 0; }
+  .tip { border-inline-start:4px solid var(--green); padding:8px 14px; background:rgba(31,138,59,.08); border-radius:8px; margin:10px 0; }
+  table { width:100%; border-collapse:collapse; margin-top:8px; }
+  td { border-top:1px solid var(--line); padding:8px 6px; vertical-align:top; }
+  td:first-child { white-space:nowrap; width:1%; }
+  .ok { color:var(--green); font-weight:700; } .bad { color:var(--red); font-weight:700; } .blue { color:var(--accent); font-weight:700; }
+  footer { text-align:center; color:var(--muted); margin-top:30px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img alt="Offload Verify logo" src="data:image/png;base64,__ICON__">
+    <div>
+      <h1>Offload Verify</h1>
+      <div class="by">برنامج التأكد من نقل الماتريال — من عمل <b>abharfilms</b> · <a href="https://abharfilms.com">abharfilms.com</a></div>
+    </div>
+  </header>
+
+  <section>
+    <h2>البرنامج ده بيعمل إيه؟</h2>
+    بعد ما تنقل الماتريال من الكارت أو الهارد، البرنامج بيقارن كل ملف في الباك أب بالأصل. بكده تبقى متأكد إن كله اتنقل سليم قبل ما تعمل فورمات.
+    لو فيه ملف ناقص أو بايظ، بيحددهولك وتقدر تنقله من البرنامج نفسه، وهو بيتأكد منه بعد النقل.
+  </section>
+
+  <section>
+    <h2>التثبيت على الماك</h2>
+    <ol>
+      <li>افتح الملف <code>Mac/Offload Verify.dmg</code>.</li>
+      <li>اسحب أيقونة <b>Offload Verify</b> على فولدر <b>Applications</b>.</li>
+      <li>افتح البرنامج من Launchpad أو من فولدر Applications.</li>
+    </ol>
+    <div class="note">
+      <b>أول مرة بس على كل جهاز:</b> هتظهر رسالة <span class="en">“Offload Verify” Not Opened</span> (Apple could not verify…). ده طبيعي، لأن البرنامج مش متسجل عند Apple، ومش معناه إن فيه مشكلة. اعمل كده:
+      <ol>
+        <li>دوس <b>Done</b>. <b>ما تدوسش Move to Trash.</b></li>
+        <li>افتح <b>System Settings ← Privacy &amp; Security</b>.</li>
+        <li>انزل لتحت لحد قسم <b>Security</b>. هتلاقي سطر بيقول إن <span class="en">"Offload Verify" was blocked</span>. دوس <b>Open Anyway</b>.</li>
+        <li>اكتب باسورد الماك، وبعدين دوس <b>Open Anyway</b> تاني في الرسالة اللي هتظهر.</li>
+      </ol>
+      بعد كده البرنامج هيفتح عادي على طول، ومش هتحتاج تعمل الخطوات دي تاني على نفس الجهاز.
+      <br>في macOS أقدم من 15 (Sequoia)، يكفي كليك يمين على البرنامج ← <b>Open</b>.
+    </div>
+    شغال على كل أجهزة الماك، الجديدة (M1 / M2 / M3 / M4) والقديمة (Intel)، من macOS 11 وانت طالع.
+  </section>
+
+  <section>
+    <h2>التثبيت على الويندوز</h2>
+    <ol>
+      <li>اعمل كليك يمين على <code>Windows/Offload Verify - Windows.zip</code> ← <b>Extract All</b>، واستنى لحد ما يخلص. <b>ما تشغلوش وهو لسه جوه الـ zip.</b></li>
+      <li>ادخل الفولدر اللي اتفك ودوس دبل كليك على <code>Install Offload Verify.bat</code>.</li>
+      <li>هتظهر شاشة سودا لثواني، وبعدها البرنامج هيفتح لوحده. هتلاقي أيقونته على الـ Desktop وفي قايمة Start.</li>
+    </ol>
+    <div class="note">
+      <b>لو ظهرت رسالة "Windows protected your PC":</b> دوس <b>More info</b> وبعدين <b>Run anyway</b>. دي بتظهر مع أي برنامج جديد مش متسجل عند مايكروسوفت.
+    </div>
+    مش محتاج صلاحيات Admin ولا تسطيب Python. البرنامج بيبان في <b>Settings ← Apps</b> باسم الناشر <b>abharfilms</b>، ومن هناك تقدر تمسحه.
+    شغال على Windows 10 و 11.
+  </section>
+
+  <section>
+    <h2>طريقة الاستخدام</h2>
+    <ol>
+      <li><b>Source</b> ← دوس <b>Choose…</b> واختار الكارت أو الفولدر الأصلي.</li>
+      <li><b>Destinations</b> ← دوس <b>Add…</b> واختار فولدر الباك أب. لو عندك أكتر من باك أب، ضيفهم كلهم.</li>
+      <li>اختار نوع الفحص:
+        <ul>
+          <li><b>Full checksum</b>: بيقرا كل ملف كله ويقارنه. ده اللي تستخدمه قبل الفورمات.</li>
+          <li><b>Quick</b>: بيقارن الأسامي والأحجام بس. سريع، ومناسب لنظرة سريعة.</li>
+        </ul>
+      </li>
+      <li>دوس <b>▶ Verify</b> واستنى لحد ما شريط التقدم يخلص.</li>
+      <li>بص على الشريط الكبير:
+        <ul>
+          <li><span class="ok">أخضر</span>: كل الملفات اتنقلت سليمة، وتقدر تعمل فورمات.</li>
+          <li><span class="bad">أحمر</span>: فيه ملفات فيها مشاكل، ما تعملش فورمات.</li>
+          <li><span style="color:var(--amber);font-weight:700">برتقالي</span>: الأسامي والأحجام مظبوطة، بس اعمل Full checksum عشان تبقى متأكد 100%.</li>
+        </ul>
+      </li>
+      <li>لو فيه مشاكل: دوس <b>Select all problems</b> وبعدين <b>Copy selected to destination(s)</b>. البرنامج هينقل الملفات دي بس ويتأكد منها.</li>
+      <li>تقدر تدوس <b>Export report…</b> عشان تحفظ تقرير بكل الملفات، وتبعته للإنتاج أو تحتفظ بيه.</li>
+    </ol>
+    <div class="tip">
+      اختار في الباك أب الفولدر اللي فيه الملفات المنقولة. ولو اخترت الفولدر الأب (مثلًا <code>Backup</code> وجواه <code>A001</code>) البرنامج هيدخل على <code>A001</code> لوحده.
+    </div>
+  </section>
+
+  <section>
+    <h2>معنى الحالات في الجدول</h2>
+    <table>
+      <tr><td class="ok">OK</td><td>الملف موجود وسليم.</td></tr>
+      <tr><td class="bad">MISSING</td><td>الملف مش موجود في الباك أب.</td></tr>
+      <tr><td class="bad">SIZE MISMATCH</td><td>الملف موجود بس حجمه غلط. غالبًا النقل اتقطع.</td></tr>
+      <tr><td class="bad">CHECKSUM MISMATCH</td><td>الحجم مظبوط بس المحتوى مختلف عن الأصل، يعني الملف بايظ.</td></tr>
+      <tr><td class="bad">ERROR</td><td>البرنامج مش قادر يقرا الملف (هارد مفصول أو مشكلة صلاحيات).</td></tr>
+      <tr><td class="blue">COPIED + VERIFIED</td><td>البرنامج نقل الملف وتأكد منه.</td></tr>
+    </table>
+    ملفات النظام زي <code>.DS_Store</code> و <code>._</code> و <code>System Volume Information</code> البرنامج بيتجاهلها، لأنها مش ماتريال.
+  </section>
+
+  <section>
+    <h2>نصايح</h2>
+    <ul>
+      <li>ما تعملش فورمات غير لما الشريط يبقى <span class="ok">أخضر</span> بعد <b>Full checksum</b>.</li>
+      <li>الأفضل يبقى عندك باك أبين على هاردين مختلفين، وتفحصهم الاتنين مع بعض.</li>
+      <li>الفحص بياخد وقت قريب من وقت النقل، لأنه بيقرا كل الملفات. سرعة الهارد هي اللي بتفرق.</li>
+    </ul>
+  </section>
+
+  <footer>
+    Offload Verify 1.0 · © abharfilms · <a href="https://abharfilms.com">abharfilms.com</a>
+  </footer>
+</div>
+</body>
+</html>

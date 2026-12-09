@@ -1,0 +1,6 @@
+dist/
+build/
+.build-cache/
+__pycache__/
+.DS_Store
+Offload Verify - Release/
